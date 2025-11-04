@@ -1,0 +1,192 @@
+
+
+
+/* ---------- Full Page Setup ---------- */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Poppins", sans-serif;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* Each background type (sunny, cloudy, default) fills screen */
+.sunny,
+.cloudy,
+.default {
+  height: 100vh;
+  width: 100%;
+  display: flex;               /* centers container */
+  justify-content: center;     /* horizontal center */
+  align-items: center;         /* vertical center */
+  text-align: center;
+  color: white;
+  transition: background 1s ease-in-out;
+  position: relative;
+  overflow: hidden;
+}
+
+/* ---------- Sunny Background ---------- */
+.sunny {
+  background: linear-gradient(to top, #fceabb, #f8b500);
+  animation: sunshine 5s infinite alternate;
+}
+
+@keyframes sunshine {
+  0% {
+    background-color: #fceabb;
+  }
+  100% {
+    background-color: #f8b500;
+  }
+}
+
+/* Sun Glow */
+.sunny::before {
+  content: "";
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  width: 150px;
+  height: 150px;
+  margin-left: -75px;
+  background: radial-gradient(circle, #ffeb3b 60%, #fbc02d);
+  border-radius: 50%;
+  animation: sunPulse 3s infinite alternate;
+  z-index: 0;
+}
+
+@keyframes sunPulse {
+  from {
+    transform: scale(0.9);
+    box-shadow: 0 0 20px 10px #fff176;
+  }
+  to {
+    transform: scale(1.1);
+    box-shadow: 0 0 40px 20px #fff59d;
+  }
+}
+
+/* ---------- Cloudy Background ---------- */
+.cloudy {
+  background: linear-gradient(to bottom, #778899, #b0c4de);
+  position: relative;
+}
+
+/* Moving clouds */
+.cloudy::before,
+.cloudy::after {
+  content: "";
+  position: absolute;
+  top: 100px;
+  width: 250px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.8);
+  border-radius: 50%;
+  filter: blur(5px);
+  animation: cloudMove 25s linear infinite;
+}
+
+.cloudy::after {
+  top: 160px;
+  width: 300px;
+  left: 60%;
+  opacity: 0.7;
+  animation-delay: 10s;
+}
+
+@keyframes cloudMove {
+  from {
+    left: -300px;
+  }
+  to {
+    left: 110%;
+  }
+}
+
+/* Raindrop animation */
+.cloudy .rain {
+  position: absolute;
+  top: -10px;
+  width: 2px;
+  height: 20px;
+  background: rgba(255, 255, 255, 0.6);
+  animation: rainFall 1s linear infinite;
+}
+
+@keyframes rainFall {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(100vh);
+  }
+}
+
+/* ---------- Default Background ---------- */
+.default {
+  background: linear-gradient(135deg, #74ABE2, #5563DE);
+}
+
+/* ---------- Weather Container ---------- */
+.weather-container {
+  background-color: rgba(0, 0, 0, 0.45);
+  padding: 30px;
+  border-radius: 20px;
+  backdrop-filter: blur(6px);
+  display: inline-block;
+  z-index: 1;
+}
+
+/* ---------- Text & Input Styles ---------- */
+.weather-container h1 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.weather-container input {
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  width: 220px;
+  font-size: 1rem;
+}
+
+.weather-container button {
+  margin-left: 10px;
+  padding: 10px 15px;
+  border-radius: 20px;
+  border: none;
+  background-color: #ffd700;
+  color: #333;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.weather-container button:hover {
+  background-color: #ffbb00;
+}
+
+.city {
+  font-size: 2rem;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+.temp {
+  font-size: 2.5rem;
+  margin: 10px 0;
+}
+
+.condition {
+  font-size: 1.3rem;
+  font-style: italic;
+}
+
+.loading {
+  font-size: 1.2rem;
+  margin-top: 20px;
+  display: block;
+}    
